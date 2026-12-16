@@ -1,0 +1,1138 @@
+/* ==========================================
+   DEAR SANTA · CHRISTMAS LUXURY 2026
+   Diseño responsive
+========================================== */
+
+/* ===== 1. CONFIGURACIÓN GENERAL ===== */
+
+:root {
+    --green: #18392F;
+    --green-dark: #102820;
+    --burgundy: #742D35;
+    --cream: #F4EBDD;
+    --gold: #D6B77A;
+    --white: #FFFAF3;
+    --text: #756D62;
+    --border: rgba(214, 183, 122, 0.45);
+    --shadow: 0 12px 35px rgba(24, 57, 47, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--green);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--green-dark);
+}
+
+/* ===== 2. NAVEGACIÓN ===== */
+
+.navbar {
+    min-height: 85px;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 18px 8%;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+    color: var(--gold);
+}
+
+.nav-button {
+    color: var(--green);
+    background: var(--gold);
+    padding: 12px 22px;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-button:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+}
+
+/* ===== 3. PORTADA ===== */
+
+.hero {
+    min-height: 690px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 25px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #fffdf9 0%, #f4ebdd 78%);
+}
+
+/* Decoración */
+
+.hero::before,
+.hero::after {
+    content: "✧";
+    position: absolute;
+    color: rgba(214, 183, 122, 0.45);
+    font-size: 100px;
+    pointer-events: none;
+}
+
+.hero::before {
+    left: 9%;
+    top: 22%;
+}
+
+.hero::after {
+    right: 9%;
+    bottom: 18%;
+    font-size: 75px;
+}
+
+.hero-decoration {
+    position: absolute;
+    top: 105px;
+    right: 16%;
+    font-size: 42px;
+    color: var(--gold);
+    animation: elegantFloat 4s ease-in-out infinite;
+}
+
+.eyebrow {
+    color: var(--burgundy);
+    font-size: 10px;
+    letter-spacing: 5px;
+    font-weight: 500;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(75px, 12vw, 135px);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--green);
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    color: var(--burgundy);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 440px;
+    margin: 30px 0 38px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--green);
+    color: var(--white);
+    text-decoration: none;
+    padding: 18px 32px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border: 1px solid var(--green);
+    transition: all 0.35s ease;
+}
+
+.hero-button:hover {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.hero-button span {
+    color: var(--gold);
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+.hero-button:hover span {
+    transform: translateX(5px);
+}
+
+.hero-note {
+    margin-top: 35px;
+    color: var(--burgundy);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-style: italic;
+}
+
+/* ===== 4. ANIMACIONES ===== */
+
+@keyframes elegantFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes softAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== 5. LISTA DE DESEOS ===== */
+
+.wishlist-section {
+    text-align: center;
+    padding: 100px 6%;
+    background: var(--white);
+}
+
+.wishlist-section h2,
+.about-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.wishlist-section h2 span {
+    color: var(--burgundy);
+    font-style: italic;
+}
+
+.wishlist-section > p:not(.eyebrow) {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+#noResults {
+    margin: 35px auto;
+    color: var(--burgundy);
+    font-size: 13px;
+}
+
+#noResults[hidden] {
+    display: none;
+}
+
+/* ===== 6. BOTÓN AGREGAR ===== */
+
+.add-gift-container {
+    margin: 38px auto 0;
+    text-align: center;
+}
+
+.add-gift-button {
+    background: var(--burgundy);
+    color: var(--white);
+    border: 1px solid var(--burgundy);
+    padding: 16px 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.add-gift-button:hover {
+    background: var(--green);
+    border-color: var(--green);
+    transform: translateY(-3px);
+}
+
+/* ===== 7. FORMULARIO ===== */
+
+.gift-form {
+    max-width: 560px;
+    margin: 35px auto 0;
+    padding: 38px;
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    text-align: left;
+    box-shadow: var(--shadow);
+    animation: softAppear 0.35s ease;
+}
+
+.gift-form[hidden] {
+    display: none;
+}
+
+.gift-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 28px;
+    color: var(--green);
+}
+
+.gift-form label {
+    display: block;
+    margin: 17px 0 8px;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 500;
+}
+
+.gift-form input,
+.gift-form select,
+.gift-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfd1bc;
+    background: var(--white);
+    color: var(--green);
+    font-size: 12px;
+    outline: none;
+    border-radius: 2px;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.gift-form input:focus,
+.gift-form select:focus,
+.gift-form textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(214, 183, 122, 0.15);
+}
+
+.gift-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.form-actions button {
+    flex: 1;
+    padding: 14px 10px;
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.form-actions button:last-child {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+.form-actions button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* ===== 8. BUSCADOR Y FILTROS ===== */
+
+.wishlist-tools {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 22px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 220px;
+}
+
+#giftSearch,
+#categoryFilter,
+#priorityFilter {
+    min-height: 46px;
+    padding: 12px 15px;
+    background: var(--white);
+    border: 1px solid #dfd1bc;
+    border-radius: 2px;
+    color: var(--green);
+    font-size: 11px;
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#giftSearch {
+    width: 100%;
+}
+
+.filter-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#categoryFilter,
+#priorityFilter {
+    min-width: 155px;
+    cursor: pointer;
+}
+
+#giftSearch:focus,
+#categoryFilter:focus,
+#priorityFilter:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(214, 183, 122, 0.15);
+}
+
+#favoritesFilter,
+#clearFilters {
+    min-height: 46px;
+    padding: 12px 17px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+#favoritesFilter {
+    background: var(--white);
+    color: var(--burgundy);
+    border: 1px solid rgba(116, 45, 53, 0.4);
+}
+
+#favoritesFilter:hover {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+#clearFilters {
+    background: var(--green);
+    color: var(--white);
+    border: 1px solid var(--green);
+}
+
+#clearFilters:hover {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+/* ===== 9. ESTADÍSTICAS ===== */
+
+.wishlist-stats {
+    max-width: 950px;
+    margin: 45px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 27px 18px;
+    text-align: center;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.stat-card span {
+    font-size: 25px;
+}
+
+.stat-card p {
+    color: var(--green);
+    font-size: 11px;
+    margin: 12px 0;
+}
+
+.stat-card h3 {
+    color: var(--burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+/* ===== 10. TARJETAS DE REGALOS ===== */
+
+.gift-grid {
+    max-width: 1100px;
+    margin: 55px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    text-align: left;
+}
+
+.gift-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(24, 57, 47, 0.04);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+    animation: softAppear 0.4s ease;
+}
+
+.gift-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 16px 35px rgba(24, 57, 47, 0.12);
+}
+
+/* Imagen del regalo */
+
+.gift-image {
+    height: 250px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.gift-one {
+    background-color: #e6e0d3;
+}
+
+.gift-two {
+    background-color: #ead8d5;
+}
+
+.gift-three {
+    background-color: #dce5d9;
+}
+
+.gift-image > span:first-child {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    color: #b28b4e;
+    font-size: 25px;
+}
+
+.gift-category {
+    position: absolute;
+    top: 20px;
+    right: 15px;
+    padding: 7px 10px;
+    background: rgba(255, 250, 243, 0.9);
+    color: var(--green);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.gift-emoji {
+    font-size: 82px;
+    transition: transform 0.4s ease;
+}
+
+.gift-card:hover .gift-emoji {
+    transform: scale(1.12);
+}
+
+/* Favoritos */
+
+.favorite-button {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 39px;
+    height: 39px;
+    border: none;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--burgundy);
+    font-size: 23px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s ease,
+                background 0.3s ease,
+                color 0.3s ease;
+}
+
+.favorite-button:hover {
+    transform: scale(1.12);
+}
+
+.favorite-button.active {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+/* Información de las tarjetas */
+
+.gift-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+    flex: 1;
+    padding: 25px 22px;
+}
+
+.gift-info > :not(.edit-gift-button):not(.delete-gift-button) {
+    grid-column: 1 / -1;
+}
+
+.gift-number {
+    color: #a28b68;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.gift-info h3 {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 12px 0;
+}
+
+.gift-info > p:not(.gift-number) {
+    color: #81796e;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.gift-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #eadfce;
+    color: var(--text);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.priority {
+    color: var(--burgundy);
+}
+
+/* Botones de edición y eliminación */
+
+.edit-gift-button,
+.delete-gift-button {
+    width: 100%;
+    min-height: 43px;
+    margin-top: 20px;
+    padding: 10px 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--green);
+    border-radius: 2px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.edit-gift-button {
+    background: var(--green);
+    color: var(--white);
+}
+
+.edit-gift-button:hover {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    transform: translateY(-2px);
+}
+
+.delete-gift-button {
+    background: transparent;
+    color: var(--burgundy);
+    border-color: rgba(116, 45, 53, 0.45);
+}
+
+.delete-gift-button:hover {
+    background: var(--burgundy);
+    color: var(--white);
+    border-color: var(--burgundy);
+    transform: translateY(-2px);
+}
+
+/* ===== 11. SOBRE LA LISTA ===== */
+
+.about-section {
+    background: var(--green);
+    color: var(--white);
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-section::before,
+.about-section::after {
+    content: "✧";
+    position: absolute;
+    color: rgba(214, 183, 122, 0.35);
+    font-size: 75px;
+}
+
+.about-section::before {
+    left: 12%;
+    top: 20%;
+}
+
+.about-section::after {
+    right: 12%;
+    bottom: 15%;
+}
+
+.about-section h2 {
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+}
+
+.about-section p {
+    color: #e8dfd2;
+    font-size: 12px;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== 12. VENTANA DE ELIMINACIÓN ===== */
+
+.delete-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 20, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.delete-modal[hidden] {
+    display: none;
+}
+
+.delete-modal-content {
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    padding: 38px 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    animation: softAppear 0.3s ease;
+}
+
+.delete-icon {
+    font-size: 45px;
+}
+
+.delete-modal-content h2 {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    margin: 18px 0 12px;
+}
+
+.delete-modal-content p {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.delete-modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.delete-modal-buttons button {
+    padding: 13px 18px;
+    border: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: opacity 0.3s ease;
+}
+
+.delete-modal-buttons button:hover {
+    opacity: 0.82;
+}
+
+#cancelDelete {
+    background: var(--green);
+    color: var(--white);
+}
+
+#confirmDelete {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+/* ===== 13. PIE DE PÁGINA ===== */
+
+footer {
+    background: var(--green-dark);
+    color: var(--gold);
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* ===== 14. TABLETS ===== */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .navbar nav {
+        gap: 18px;
+    }
+
+    .gift-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wishlist-tools {
+        align-items: stretch;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+
+    .filter-controls {
+        width: 100%;
+    }
+}
+
+/* ===== 15. CELULARES ===== */
+
+@media (max-width: 700px) {
+    .navbar {
+        min-height: auto;
+        padding: 19px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .nav-button {
+        padding: 10px 13px;
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 85px 22px;
+    }
+
+    .hero h1 {
+        font-size: clamp(58px, 14vw, 85px);
+        letter-spacing: -2px;
+    }
+
+    .hero-decoration {
+        right: 10%;
+        top: 45px;
+        font-size: 30px;
+    }
+
+    .hero::before {
+        left: 4%;
+        top: 18%;
+        font-size: 55px;
+    }
+
+    .hero::after {
+        right: 5%;
+        bottom: 12%;
+        font-size: 48px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+        max-width: 340px;
+    }
+
+    .hero-button {
+        padding: 16px 21px;
+        font-size: 9px;
+    }
+
+    .hero-note {
+        font-size: 20px;
+    }
+
+    .wishlist-section {
+        padding: 75px 17px;
+    }
+
+    .wishlist-section h2,
+    .about-section h2 {
+        font-size: 34px;
+    }
+
+    .gift-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        margin-top: 35px;
+    }
+
+    .gift-image {
+        height: 190px;
+    }
+
+    .gift-emoji {
+        font-size: 65px;
+    }
+
+    .gift-info {
+        padding: 19px 14px;
+    }
+
+    .gift-info h3 {
+        font-size: 19px;
+    }
+
+    .gift-info > p:not(.gift-number) {
+        font-size: 10px;
+    }
+
+    .gift-number {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .edit-gift-button,
+    .delete-gift-button {
+        font-size: 8px;
+        letter-spacing: 0.4px;
+        min-height: 42px;
+    }
+
+    .wishlist-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 17px 7px;
+    }
+
+    .stat-card span {
+        font-size: 21px;
+    }
+
+    .stat-card p {
+        font-size: 9px;
+    }
+
+    .stat-card h3 {
+        font-size: 25px;
+    }
+
+    .wishlist-tools {
+        margin: 25px 0;
+        padding: 15px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box,
+    .filter-controls {
+        width: 100%;
+    }
+
+    .filter-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #giftSearch,
+    #categoryFilter,
+    #priorityFilter,
+    #favoritesFilter,
+    #clearFilters {
+        width: 100%;
+        min-width: 0;
+        font-size: 10px;
+    }
+
+    .gift-form {
+        margin: 28px 0 0;
+        padding: 25px 18px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .about-section {
+        padding: 75px 22px;
+    }
+
+    .about-section::before {
+        left: 4%;
+    }
+
+    .about-section::after {
+        right: 4%;
+    }
+}
+
+/* ===== 16. CELULARES PEQUEÑOS ===== */
+
+@media (max-width: 390px) {
+    .navbar nav a {
+        font-size: 9px;
+    }
+
+    .nav-button {
+        padding: 9px 10px;
+        font-size: 8px;
+    }
+
+    .gift-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gift-image {
+        height: 230px;
+    }
+
+    .gift-info {
+        padding: 22px 19px;
+    }
+
+    .wishlist-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== 17. ACCESIBILIDAD ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

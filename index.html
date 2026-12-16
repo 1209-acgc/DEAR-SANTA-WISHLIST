@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mi wishlist navideña 2026">
+    <title>Dear Santa | Christmas Wishlist</title>
+
+    <!-- TIPOGRAFÍAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVEGACIÓN ===== -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            DEAR SANTA<span> ✦</span>
+        </a>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#deseos">Mis deseos</a>
+            <a href="#sobre">Sobre mi lista</a>
+        </nav>
+
+        <a href="#deseos" class="nav-button">
+            Mi wishlist ♡
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- ===== PORTADA ===== -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-decoration">✦</div>
+
+            <p class="eyebrow">
+                CHRISTMAS WISHLIST · 2026
+            </p>
+
+            <h1>
+                Dear <span>Santa,</span>
+            </h1>
+
+            <p class="hero-description">
+                Este año tengo algunos deseos especiales
+                que me encantaría encontrar bajo el árbol.
+            </p>
+
+            <a href="#deseos" class="hero-button">
+                DESCUBRIR MIS REGALOS <span>→</span>
+            </a>
+
+            <p class="hero-note">
+                Con cariño, de mi lista para ti ♡
+            </p>
+
+        </section>
+
+
+        <!-- ===== LISTA DE DESEOS ===== -->
+
+        <section class="wishlist-section" id="deseos">
+
+            <p class="eyebrow">
+                A LITTLE CHRISTMAS MAGIC
+            </p>
+
+            <h2>
+                Mi lista de <span>deseos</span>
+            </h2>
+
+            <p>
+                Pequeñas cosas que harían mi Navidad especial.
+            </p>
+
+
+            <!-- BOTÓN AGREGAR REGALO -->
+
+            <div class="add-gift-container">
+
+                <button
+                    class="add-gift-button"
+                    id="openGiftForm"
+                    type="button"
+                >
+                    + AGREGAR UN REGALO
+                </button>
+
+            </div>
+
+
+            <!-- ===== FORMULARIO ===== -->
+
+            <form class="gift-form" id="giftForm" hidden>
+
+                <h3>Agregar un nuevo deseo ♡</h3>
+
+                <label for="giftName">
+                    Nombre del regalo
+                </label>
+
+                <input
+                    type="text"
+                    id="giftName"
+                    placeholder="Ej. Cámara digital"
+                    required
+                >
+
+
+                <label for="giftCategory">
+                    Categoría
+                </label>
+
+                <select id="giftCategory" required>
+
+                    <option value="">
+                        Selecciona una categoría
+                    </option>
+
+                    <option value="Tecnología">Tecnología</option>
+                    <option value="Accesorios">Accesorios</option>
+                    <option value="Belleza">Belleza</option>
+                    <option value="Ropa">Ropa</option>
+                    <option value="Otros">Otros</option>
+                    <option value="Sorpresas">Sorpresas</option>
+
+                </select>
+
+
+                <label for="giftDescription">
+                    Descripción
+                </label>
+
+                <textarea
+                    id="giftDescription"
+                    placeholder="Describe tu regalo..."
+                ></textarea>
+
+
+                <label for="giftPrice">
+                    Precio aproximado (S/)
+                </label>
+
+                <input
+                    type="number"
+                    id="giftPrice"
+                    placeholder="Ej. 250"
+                    min="0"
+                    step="0.01"
+                >
+
+
+                <label for="giftPriority">
+                    Prioridad
+                </label>
+
+                <select id="giftPriority">
+
+                    <option value="Alta">Alta</option>
+                    <option value="Media" selected>Media</option>
+                    <option value="Baja">Baja</option>
+
+                </select>
+
+
+                <label for="giftImage">
+                    Enlace de imagen (opcional)
+                </label>
+
+                <input
+                    type="url"
+                    id="giftImage"
+                    placeholder="https://..."
+                >
+
+
+                <div class="form-actions">
+
+                    <button type="submit">
+                        GUARDAR REGALO
+                    </button>
+
+                    <button type="button" id="closeGiftForm">
+                        CANCELAR
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- ===== BUSCADOR Y FILTROS ===== -->
+
+            <div class="wishlist-tools">
+
+                <div class="search-box">
+
+                    <input
+                        type="search"
+                        id="giftSearch"
+                        placeholder="⌕ Buscar un regalo..."
+                    >
+
+                </div>
+
+
+                <div class="filter-controls">
+
+                    <select id="categoryFilter">
+
+                        <option value="all">
+                            Todas las categorías
+                        </option>
+
+                        <option value="Tecnología">Tecnología</option>
+                        <option value="Accesorios">Accesorios</option>
+                        <option value="Belleza">Belleza</option>
+                        <option value="Ropa">Ropa</option>
+                        <option value="Otros">Otros</option>
+                        <option value="Sorpresas">Sorpresas</option>
+
+                    </select>
+
+
+                    <select id="priorityFilter">
+
+                        <option value="all">
+                            Todas las prioridades
+                        </option>
+
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Media</option>
+                        <option value="Baja">Baja</option>
+
+                    </select>
+
+
+                    <button type="button" id="favoritesFilter">
+                        ♡ Solo favoritos
+                    </button>
+
+
+                    <button type="button" id="clearFilters">
+                        Mostrar todos
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MENSAJE SIN RESULTADOS -->
+
+            <p id="noResults" hidden>
+                No encontramos regalos con esos filtros. ♡
+            </p>
+
+
+            <!-- ===== ESTADÍSTICAS ===== -->
+
+            <div class="wishlist-stats">
+
+                <div class="stat-card">
+
+                    <span>🎁</span>
+
+                    <p>Total de regalos</p>
+
+                    <h3 id="totalGifts">0</h3>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>❤️</span>
+
+                    <p>Mis favoritos</p>
+
+                    <h3 id="totalFavorites">0</h3>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>⭐</span>
+
+                    <p>Alta prioridad</p>
+
+                    <h3 id="totalPriority">0</h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- ===== TARJETAS DE REGALOS ===== -->
+
+            <div class="gift-grid">
+
+
+                <!-- REGALO 1 -->
+
+                <article class="gift-card">
+
+                    <div class="gift-image gift-one">
+
+                        <span>✧</span>
+
+                        <span class="gift-category">
+                            TECNOLOGÍA
+                        </span>
+
+                        <span class="gift-emoji">🎧</span>
+
+                        <button
+                            class="favorite-button"
+                            aria-label="Marcar favorito"
+                            type="button"
+                        >
+                            ♡
+                        </button>
+
+                    </div>
+
+
+                    <div class="gift-info">
+
+                        <p class="gift-number">
+                            01 / MY WISHES
+                        </p>
+
+                        <h3>Un regalo especial</h3>
+
+                        <p>
+                            Un pequeño deseo para esta Navidad.
+                        </p>
+
+                        <div class="gift-bottom">
+
+                            <span>Precio: por definir</span>
+
+                            <span class="priority">
+                                ★ Alta prioridad
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- REGALO 2 -->
+
+                <article class="gift-card">
+
+                    <div class="gift-image gift-two">
+
+                        <span>✧</span>
+
+                        <span class="gift-category">
+                            ACCESORIOS
+                        </span>
+
+                        <span class="gift-emoji">🎀</span>
+
+                        <button
+                            class="favorite-button"
+                            aria-label="Marcar favorito"
+                            type="button"
+                        >
+                            ♡
+                        </button>
+
+                    </div>
+
+
+                    <div class="gift-info">
+
+                        <p class="gift-number">
+                            02 / MY WISHES
+                        </p>
+
+                        <h3>Algo bonito</h3>
+
+                        <p>
+                            Un detalle que me encantaría tener.
+                        </p>
+
+                        <div class="gift-bottom">
+
+                            <span>Precio: por definir</span>
+
+                            <span class="priority">
+                                ★ Media prioridad
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- REGALO 3 -->
+
+                <article class="gift-card">
+
+                    <div class="gift-image gift-three">
+
+                        <span>✧</span>
+
+                        <span class="gift-category">
+                            SORPRESAS
+                        </span>
+
+                        <span class="gift-emoji">🎁</span>
+
+                        <button
+                            class="favorite-button"
+                            aria-label="Marcar favorito"
+                            type="button"
+                        >
+                            ♡
+                        </button>
+
+                    </div>
+
+
+                    <div class="gift-info">
+
+                        <p class="gift-number">
+                            03 / MY WISHES
+                        </p>
+
+                        <h3>Una sorpresa</h3>
+
+                        <p>
+                            Porque las sorpresas también cuentan.
+                        </p>
+
+                        <div class="gift-bottom">
+
+                            <span>Precio: por definir</span>
+
+                            <span class="priority">
+                                ★ Baja prioridad
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== SOBRE MI LISTA ===== -->
+
+        <section class="about-section" id="sobre">
+
+            <h2>
+                Una Navidad llena de ilusión ♡
+            </h2>
+
+            <p>
+                Mi espacio personal para guardar todos mis deseos navideños.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===== VENTANA DE CONFIRMACIÓN ===== -->
+
+    <div class="delete-modal" id="deleteModal" hidden>
+
+        <div class="delete-modal-content">
+
+            <span class="delete-icon">🎁</span>
+
+            <h2>¿Eliminar este deseo?</h2>
+
+            <p>
+                Este regalo desaparecerá de tu wishlist.
+                ¿Estás segura de continuar?
+            </p>
+
+            <div class="delete-modal-buttons">
+
+                <button type="button" id="cancelDelete">
+                    CANCELAR
+                </button>
+
+                <button type="button" id="confirmDelete">
+                    SÍ, ELIMINAR
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===== PIE DE PÁGINA ===== -->
+
+    <footer>
+
+        <p>
+            MADE WITH LOVE · CHRISTMAS 2026 ✦
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
