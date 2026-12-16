@@ -30,7 +30,6 @@ const isAdmin =
 
 
 // ===== REGALOS PUBLICADOS =====
-
 cconst publicGifts = [
     {
         "id": "gift-1797298879713",
