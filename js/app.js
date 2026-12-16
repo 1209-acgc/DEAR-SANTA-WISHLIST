@@ -25,12 +25,11 @@ const giftImage = document.getElementById("giftImage");
 // Esto solo oculta controles en la interfaz;
 // NO es un sistema de autenticacion seguro.
 
-const isAdmin =
-    new URLSearchParams(window.location.search).get("admin") === "true";
-
+var isAdmin = new URLSearchParams(window.location.search).get("admin") === "true";
 
 // ===== REGALOS PUBLICADOS =====
-const publicGifts = [
+
+var publicGifts = [
     {
         "id": "gift-1797298879713",
         "name": "Álbum de fotos",
